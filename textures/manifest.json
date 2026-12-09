@@ -1,7 +1,7 @@
 {
   "format": 1,
   "appVersion": "0.1.0",
-  "createdUtc": "2026-12-09T17:54:42.3776565Z",
+  "createdUtc": "2026-12-09T18:51:37.5592909Z",
   "files": {
     "BaseTextures/Bobbery/tex1_120x80_1c3bb59fe67a4519_14.png": "280dd081f976429f1ad7fac5de4c577420c1cac14d45dec34b8e24369cf203ef",
     "BaseTextures/Bobbery/tex1_120x80_36611d8d1d6ab11e_14.png": "f92199f4fc46fe948156fc250c5f58dbb26818a1c64da106c05dfde16dc928db",
@@ -628,7 +628,7 @@
     "BaseTextures/Yoshi_Pink/tex1_72x72_b8a4fc1616b234be_14.png": "cdf9e9e4ca583fda6d3c0c214fd02431e996fa2488cb6c9c84061ef2e166b167",
     "BaseTextures/Yoshi_Red/tex1_128x88_7bb7e4a9a8c3615b_14.png": "20820fe226437868d9430e08790cca27acb127357c6bbba4117c9ae1862e225b",
     "BaseTextures/Yoshi_Red/tex1_128x88_ad3ac3b27f6205e7_14.png": "95d6cc2d60521f4f1a79e4f360bdfc1857896f1e984e45ebf89acbf0133c15a1",
-    "BaseTextures/Yoshi_Red/tex1_144x104_369feb4d22122263_14.png": "501622a5faea553bbe6d1eb74b2a946258708defded6c5b543aadff2d8cf0576",
+    "BaseTextures/Yoshi_Red/tex1_144x104_369feb4d22122263_14.png": "4ef3aaa0e2f8c5a80663b37a6fa5a9c29304c9acb57be4e26faff5cfc81ef03c",
     "BaseTextures/Yoshi_Red/tex1_24x24_00b3deecf7ff64ee_14.png": "5005316763ce7da5138b68509f6b7c2bd626eb1300e5be2a62b04ea79f357cf3",
     "BaseTextures/Yoshi_Red/tex1_24x24_74944e2a32f7c80f_14.png": "4f136ae48513046e35d34053b00de88be14dbcd5c9ccd4d52ec96169da1bd48b",
     "BaseTextures/Yoshi_Red/tex1_24x24_9754692277ac5bd2_14.png": "99f8d58fd2bbb64000ee497c72363686ec68870be32153a2aec09abc77241b05",
@@ -1306,7 +1306,7 @@
     "data/masks/yoshi_pink/tex1_72x72_b8a4fc1616b234be_14.png": "1ea13081243d8ad266e5a565a38a5fca21ce9b5a8dacea4b6fcb655f84b4b7ff",
     "data/masks/yoshi_red/tex1_128x88_7bb7e4a9a8c3615b_14.png": "42737d2f25bae519c212f62aa47f70be1859ea4a02295f6ffdde5f2ddc0a6614",
     "data/masks/yoshi_red/tex1_128x88_ad3ac3b27f6205e7_14.png": "d7be01dd757204886c83008a68aec5572fe9318bfb241dba507a16a5ea0080e7",
-    "data/masks/yoshi_red/tex1_144x104_369feb4d22122263_14.png": "fba2f98afbde776b8fabf5ce8a1b8032d2d8ea3c879b81c2a5d6e3fa84f6cd07",
+    "data/masks/yoshi_red/tex1_144x104_369feb4d22122263_14.png": "4e5b1691e92095f6d6b2c3cbc2211a205038715e8407b609edcc82cdc69e71c7",
     "data/masks/yoshi_red/tex1_24x24_00b3deecf7ff64ee_14.png": "c2b8e3537e56a6733c5122dadcb6ef6b25b22879e094bf823ecd13f198bc59d9",
     "data/masks/yoshi_red/tex1_24x24_74944e2a32f7c80f_14.png": "45bb2be9923036da303e0d337ce20888e1e9bfb002618fcc4f35e116644c0ce7",
     "data/masks/yoshi_red/tex1_24x24_9754692277ac5bd2_14.png": "9b627ca83dc7d14b3b1626bb355649e853dd3f751ece78d4f1d0c59f1c3c2167",
