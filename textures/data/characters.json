@@ -1,0 +1,1059 @@
+// Character and color channel definitions for the TTYD Texture Randomizer.
+//
+// - "folders" are relative to the base texture root (BaseTextures), one folder per character or
+//   outfit, e.g. "Mario", "Mario_R", "Yoshi_Green". Every PNG in them belongs to the character.
+//   (BaseTextures\files holds the raw dump and is never read.)
+// - Each channel picks pixels by HSV "rules" (hue 0-360, sat/val 0-1; hueMin > hueMax wraps past 0).
+//   "rules" are seed colors; "grow" adds shading and highlights connected to a seed. Each connected
+//   region can be kept or dropped by what surrounds it ("requireTouching" / "rejectIfTouching"),
+//   which is how hair (next to skin) is told apart from shoes of the same brown.
+//   Earlier channels win when a pixel matches several.
+// - Paint masks: data/masks/<character id>/<texture file name>.png, painted in channel colors
+//   (magenta, cyan, green, yellow, orange, lavender in channel order), white = leave alone,
+//   transparent = use the rules. They override the rules for that texture. See README.
+// - "masks" (per channel) and "protectMasks" (per character) map a texture file name to a
+//   black/white PNG in this data folder, for spots rules can't separate (e.g. shoes vs mustache,
+//   the hammer in Mario's swing frames).
+// - Yoshi: each color folder (Yoshi_Green ... Yoshi_White) is its own entry. (Giving entries the same
+//   "family" would show them as one item with a color picker; not used now.) The egg and pieces
+//   shared by every color aren't in these folders and are left alone.
+// - "onlyTextures" / "excludeTextures" limit a channel to some texture names (* wildcards), and a
+//   touch rule's "textures" limits where that rule is used. Mario's sheets are told apart by size:
+//   112x104 heads, 184x216 bodies, 136x88 and 64x56 shoe pieces, 64x40 mouths. "distance" lets a touch rule look
+//   past a thin outline (the mustache is outlined, then skin).
+// - "referenceColor" is the channel's original color; a custom color is applied relative to it.
+//
+// GUESS markers: the rules below were tuned by eye on a handful of sample textures from the
+// G8ME01 dump. They need checking across every texture with the app's preview.
+{
+  "version": 1,
+  "gameIds": [
+    "G8ME01"
+  ],
+  "characters": [
+    {
+      "id": "mario",
+      "name": "Mario",
+      "group": "Mario",
+      "folders": [
+        "Mario",
+        "Mario_R"
+      ],
+      "notes": "Hammer-only textures (96x136) are skipped. The hammer's red band in swing frames is left alone because it touches the gold head.",
+      "excludeTextures": [
+        "tex1_96x136_*"
+      ],
+      "channels": [
+        {
+          "id": "hat_shirt",
+          "name": "Hat / Shirt",
+          "referenceColor": "#E83910",
+          "rules": [
+            {
+              "hueMin": 350,
+              "hueMax": 18,
+              "satMin": 0.6,
+              "valMin": 0.45
+            }
+          ],
+          "grow": [
+            {
+              "hueMin": 340,
+              "hueMax": 19,
+              "satMin": 0.75,
+              "valMin": 0.28
+            },
+            {
+              "hueMin": 19,
+              "hueMax": 28,
+              "satMin": 0.9,
+              "valMin": 0.85
+            },
+            {
+              "hueMin": 340,
+              "hueMax": 25,
+              "satMin": 0.12,
+              "satMax": 0.6,
+              "valMin": 0.8
+            },
+            {
+              "hueMin": 355,
+              "hueMax": 12,
+              "satMin": 0.9,
+              "valMin": 0.1
+            }
+          ],
+          "rejectIfTouching": [
+            {
+              "rules": [
+                {
+                  "hueMin": 44,
+                  "hueMax": 62,
+                  "satMin": 0.45,
+                  "valMin": 0.55
+                },
+                {
+                  "hueMin": 36,
+                  "hueMax": 44,
+                  "satMin": 0.68,
+                  "valMin": 0.55
+                }
+              ],
+              "fraction": 0.2
+            },
+            {
+              "rules": [
+                {
+                  "hueMin": 25,
+                  "hueMax": 45,
+                  "satMin": 0.25,
+                  "satMax": 0.65,
+                  "valMin": 0.7
+                }
+              ],
+              "fraction": 0.4
+            }
+          ],
+          "excludeTextures": [
+            "tex1_136x88_*",
+            "tex1_64x56_*",
+            "tex1_64x40_*"
+          ]
+        },
+        {
+          "id": "overalls",
+          "name": "Overalls",
+          "referenceColor": "#203CF8",
+          "rules": [
+            {
+              "hueMin": 205,
+              "hueMax": 250,
+              "satMin": 0.4,
+              "valMin": 0.35
+            }
+          ],
+          "grow": [
+            {
+              "hueMin": 200,
+              "hueMax": 255,
+              "satMin": 0.35,
+              "valMin": 0.12
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair / Mustache",
+          "referenceColor": "#673417",
+          "rules": [
+            {
+              "hueMin": 15,
+              "hueMax": 34,
+              "satMin": 0.74,
+              "valMin": 0.2,
+              "valMax": 0.6
+            }
+          ],
+          "grow": [
+            {
+              "hueMin": 10,
+              "hueMax": 36,
+              "satMin": 0.66,
+              "valMin": 0.18,
+              "valMax": 0.68
+            }
+          ],
+          "requireTouching": [
+            {
+              "rules": [
+                {
+                  "hueMin": 25,
+                  "hueMax": 45,
+                  "satMin": 0.25,
+                  "satMax": 0.65,
+                  "valMin": 0.7
+                }
+              ],
+              "fraction": 0.12,
+              "distance": 3,
+              "textures": [
+                "tex1_184x216_*"
+              ]
+            }
+          ],
+          "excludeTextures": [
+            "tex1_136x88_*",
+            "tex1_64x56_*"
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#7A3E1A",
+          "rules": [
+            {
+              "hueMin": 18,
+              "hueMax": 34,
+              "satMin": 0.62,
+              "valMin": 0.24,
+              "valMax": 0.7
+            }
+          ],
+          "grow": [
+            {
+              "hueMin": 15,
+              "hueMax": 36,
+              "satMin": 0.55,
+              "valMin": 0.18,
+              "valMax": 0.75
+            }
+          ],
+          "rejectIfTouching": [
+            {
+              "rules": [
+                {
+                  "hueMin": 25,
+                  "hueMax": 45,
+                  "satMin": 0.25,
+                  "satMax": 0.65,
+                  "valMin": 0.7
+                }
+              ],
+              "fraction": 0.12,
+              "distance": 3,
+              "textures": [
+                "tex1_184x216_*"
+              ]
+            }
+          ],
+          "minPixels": 12,
+          "onlyTextures": [
+            "tex1_184x216_*",
+            "tex1_136x88_*",
+            "tex1_64x56_*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goombella",
+      "name": "Goombella",
+      "group": "Partners",
+      "folders": [
+        "Goombella"
+      ],
+      "notes": "GUESS: rules from two sample textures.",
+      "channels": [
+        {
+          "id": "ponytail",
+          "name": "Ponytail",
+          "referenceColor": "#F0B010",
+          "rules": [
+            {
+              "hueMin": 34,
+              "hueMax": 52,
+              "satMin": 0.75,
+              "valMin": 0.55
+            }
+          ]
+        },
+        {
+          "id": "helmet",
+          "name": "Helmet / Shoes",
+          "referenceColor": "#B4BE8C",
+          "rules": [
+            {
+              "hueMin": 45,
+              "hueMax": 110,
+              "satMin": 0.15,
+              "satMax": 0.6,
+              "valMin": 0.35
+            }
+          ]
+        },
+        {
+          "id": "body",
+          "name": "Head / Body",
+          "referenceColor": "#CC8866",
+          "rules": [
+            {
+              "hueMin": 5,
+              "hueMax": 28,
+              "satMin": 0.3,
+              "satMax": 0.65,
+              "valMin": 0.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "koops",
+      "name": "Koops",
+      "group": "Partners",
+      "folders": [
+        "Koops"
+      ],
+      "channels": [
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#1E9E28",
+          "rules": [
+            {
+              "hueMin": 95,
+              "hueMax": 165,
+              "satMin": 0.45,
+              "valMin": 0.2
+            }
+          ]
+        },
+        {
+          "id": "hoodie",
+          "name": "Hoodie",
+          "referenceColor": "#9AB8D0",
+          "rules": [
+            {
+              "hueMin": 190,
+              "hueMax": 225,
+              "satMin": 0.15,
+              "satMax": 0.5,
+              "valMin": 0.55
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#105A9A",
+          "rules": [
+            {
+              "hueMin": 195,
+              "hueMax": 220,
+              "satMin": 0.6,
+              "valMin": 0.3
+            }
+          ]
+        },
+        {
+          "id": "skin",
+          "name": "Skin",
+          "referenceColor": "#E8C42E",
+          "rules": [
+            {
+              "hueMin": 42,
+              "hueMax": 58,
+              "satMin": 0.6,
+              "valMin": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flurrie",
+      "name": "Flurrie",
+      "group": "Partners",
+      "folders": [
+        "Flurrie"
+      ],
+      "channels": [
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#8C78D8",
+          "rules": [
+            {
+              "hueMin": 225,
+              "hueMax": 275,
+              "satMin": 0.35,
+              "valMin": 0.3
+            }
+          ]
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#C4C4EC",
+          "rules": [
+            {
+              "hueMin": 215,
+              "hueMax": 265,
+              "satMin": 0.08,
+              "satMax": 0.35,
+              "valMin": 0.65
+            }
+          ]
+        },
+        {
+          "id": "gem",
+          "name": "Earring",
+          "referenceColor": "#2EA070",
+          "rules": [
+            {
+              "hueMin": 130,
+              "hueMax": 175,
+              "satMin": 0.4,
+              "valMin": 0.3
+            }
+          ]
+        },
+        {
+          "id": "jewelry",
+          "name": "Necklace / Bracelets",
+          "referenceColor": "#DBC837",
+          "rules": [
+            {
+              "hueMin": 35,
+              "hueMax": 70,
+              "satMin": 0.35,
+              "valMin": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_green",
+      "name": "Yoshi (Green)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_Green"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#37B224",
+          "rules": [
+            {
+              "hueMin": 95,
+              "hueMax": 130,
+              "satMin": 0.5,
+              "valMin": 0.3
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#E68517",
+          "rules": [
+            {
+              "hueMin": 22,
+              "hueMax": 42,
+              "satMin": 0.7,
+              "valMin": 0.6
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#B2201B",
+          "rules": [
+            {
+              "hueMin": 355,
+              "hueMax": 12,
+              "satMin": 0.7,
+              "valMin": 0.45,
+              "valMax": 0.78
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#C01C15",
+          "rules": [
+            {
+              "hueMin": 345,
+              "hueMax": 22,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_red",
+      "name": "Yoshi (Red)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_Red"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#CC2944",
+          "rules": [
+            {
+              "hueMin": 338,
+              "hueMax": 356,
+              "satMin": 0.6,
+              "valMin": 0.4
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#3A3A3A",
+          "colorize": true,
+          "rules": [
+            {
+              "satMax": 0.3,
+              "valMin": 0.06,
+              "valMax": 0.45
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#14965A",
+          "rules": [
+            {
+              "hueMin": 120,
+              "hueMax": 175,
+              "satMin": 0.5,
+              "valMin": 0.25
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#089050",
+          "rules": [
+            {
+              "hueMin": 135,
+              "hueMax": 165,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_orange",
+      "name": "Yoshi (Orange)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_Orange"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#E6712E",
+          "rules": [
+            {
+              "hueMin": 12,
+              "hueMax": 32,
+              "satMin": 0.6,
+              "valMin": 0.6
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#6BB247",
+          "rules": [
+            {
+              "hueMin": 80,
+              "hueMax": 130,
+              "satMin": 0.4,
+              "valMin": 0.4
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#3670B2",
+          "rules": [
+            {
+              "hueMin": 200,
+              "hueMax": 228,
+              "satMin": 0.5,
+              "valMin": 0.4
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#4078D0",
+          "rules": [
+            {
+              "hueMin": 205,
+              "hueMax": 225,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_blue",
+      "name": "Yoshi (Blue)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_Blue"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#2975CC",
+          "rules": [
+            {
+              "hueMin": 200,
+              "hueMax": 228,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#7ACCB4",
+          "rules": [
+            {
+              "hueMin": 140,
+              "hueMax": 185,
+              "satMin": 0.2,
+              "valMin": 0.45
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#CC528F",
+          "rules": [
+            {
+              "hueMin": 315,
+              "hueMax": 345,
+              "satMin": 0.4,
+              "valMin": 0.45
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#BD4D78",
+          "rules": [
+            {
+              "hueMin": 325,
+              "hueMax": 345,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_pink",
+      "name": "Yoshi (Pink)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_Pink"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#E68AB8",
+          "rules": [
+            {
+              "hueMin": 315,
+              "hueMax": 345,
+              "satMin": 0.25,
+              "satMax": 0.55,
+              "valMin": 0.7
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#CC144B",
+          "rules": [
+            {
+              "hueMin": 334,
+              "hueMax": 353,
+              "satMin": 0.82,
+              "valMin": 0.5
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#CC3D85",
+          "rules": [
+            {
+              "hueMin": 315,
+              "hueMax": 336,
+              "satMin": 0.55,
+              "satMax": 0.82,
+              "valMin": 0.5
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#28A455",
+          "rules": [
+            {
+              "hueMin": 125,
+              "hueMax": 150,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_black",
+      "name": "Yoshi (Black)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_Black"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#4D4D4D",
+          "colorize": true,
+          "rules": [
+            {
+              "satMax": 0.15,
+              "valMin": 0.2,
+              "valMax": 0.47
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#9A9A9A",
+          "colorize": true,
+          "rules": [
+            {
+              "satMax": 0.15,
+              "valMin": 0.48,
+              "valMax": 0.75
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#D9A52B",
+          "rules": [
+            {
+              "hueMin": 30,
+              "hueMax": 55,
+              "satMin": 0.5,
+              "valMin": 0.5
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#C01428",
+          "rules": [
+            {
+              "hueMin": 345,
+              "hueMax": 10,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoshi_white",
+      "name": "Yoshi (White)",
+      "group": "Partners",
+      "folders": [
+        "Yoshi_White"
+      ],
+      "notes": "Paint masks cover every texture. Shell is the spotted egg shell on the back; Hair is the head tuft.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#B8DCE6",
+          "rules": [
+            {
+              "hueMin": 175,
+              "hueMax": 212,
+              "satMin": 0.1,
+              "satMax": 0.35,
+              "valMin": 0.75
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "name": "Shell",
+          "referenceColor": "#E6E6E6",
+          "colorize": true,
+          "rules": [
+            {
+              "satMax": 0.1,
+              "valMin": 0.8
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes",
+          "referenceColor": "#BF397C",
+          "rules": [
+            {
+              "hueMin": 315,
+              "hueMax": 345,
+              "satMin": 0.5,
+              "valMin": 0.45
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#E8C440",
+          "rules": [
+            {
+              "hueMin": 40,
+              "hueMax": 58,
+              "satMin": 0.6,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vivian",
+      "name": "Vivian",
+      "group": "Partners",
+      "folders": [
+        "Vivian"
+      ],
+      "channels": [
+        {
+          "id": "hat",
+          "name": "Hat",
+          "referenceColor": "#E62262",
+          "rules": [
+            {
+              "hueMin": 325,
+              "hueMax": 358,
+              "satMin": 0.7,
+              "valMin": 0.5
+            }
+          ]
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#6A0C80",
+          "rules": [
+            {
+              "hueMin": 275,
+              "hueMax": 312,
+              "satMin": 0.6,
+              "valMin": 0.3
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "name": "Hair",
+          "referenceColor": "#F0A0A0",
+          "rules": [
+            {
+              "hueMin": 345,
+              "hueMax": 20,
+              "satMin": 0.2,
+              "satMax": 0.62,
+              "valMin": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bobbery",
+      "name": "Bobbery",
+      "group": "Partners",
+      "folders": [
+        "Bobbery"
+      ],
+      "notes": "Mustache and the white part of the hat are colorized (painted), since they are near-white. Sprite and portrait textures use paint masks.",
+      "channels": [
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#4A3410",
+          "rules": [
+            {
+              "hueMin": 25,
+              "hueMax": 55,
+              "satMin": 0.5,
+              "valMin": 0.12,
+              "valMax": 0.45
+            }
+          ]
+        },
+        {
+          "id": "shoes",
+          "name": "Shoes / Cap Trim",
+          "referenceColor": "#3A4EA0",
+          "rules": [
+            {
+              "hueMin": 215,
+              "hueMax": 245,
+              "satMin": 0.4,
+              "valMin": 0.45
+            }
+          ]
+        },
+        {
+          "id": "wheel",
+          "name": "Ship's Wheel / Badge",
+          "referenceColor": "#C8961E",
+          "rules": [
+            {
+              "hueMin": 30,
+              "hueMax": 55,
+              "satMin": 0.5,
+              "valMin": 0.45
+            }
+          ]
+        },
+        {
+          "id": "mustache",
+          "name": "Mustache",
+          "referenceColor": "#CCCCCC",
+          "colorize": true,
+          "rules": [
+            {
+              "hueMin": 0,
+              "hueMax": 360,
+              "satMax": 0.05,
+              "valMin": 0.45
+            }
+          ],
+          "excludeTextures": [
+            "tex1_56x48_*",
+            "tex1_80x72_*"
+          ],
+          "minPixels": 6
+        },
+        {
+          "id": "hatwhite",
+          "name": "Hat (white part)",
+          "referenceColor": "#D8E8EE",
+          "colorize": true,
+          "rules": [
+            {
+              "hueMin": 175,
+              "hueMax": 232,
+              "satMin": 0.05,
+              "satMax": 0.35,
+              "valMin": 0.45
+            }
+          ],
+          "grow": [
+            {
+              "hueMin": 160,
+              "hueMax": 250,
+              "satMin": 0.02,
+              "satMax": 0.4,
+              "valMin": 0.3
+            }
+          ],
+          "excludeTextures": [
+            "tex1_56x48_*",
+            "tex1_80x72_*"
+          ],
+          "minPixels": 6
+        }
+      ]
+    },
+    {
+      "id": "mowz",
+      "name": "Ms. Mowz",
+      "group": "Partners",
+      "folders": [
+        "Mowz"
+      ],
+      "channels": [
+        {
+          "id": "mask",
+          "name": "Mask / Shoes",
+          "referenceColor": "#D83410",
+          "rules": [
+            {
+              "hueMin": 0,
+              "hueMax": 22,
+              "satMin": 0.8,
+              "valMin": 0.5
+            }
+          ]
+        },
+        {
+          "id": "ears",
+          "name": "Ears",
+          "referenceColor": "#F0A0A0",
+          "rules": [
+            {
+              "hueMin": 345,
+              "hueMax": 15,
+              "satMin": 0.2,
+              "satMax": 0.55,
+              "valMin": 0.75
+            }
+          ]
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "referenceColor": "#E6E6EC",
+          "colorize": true,
+          "rules": [
+            {
+              "satMax": 0.22,
+              "valMin": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
